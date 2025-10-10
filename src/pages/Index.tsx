@@ -15,8 +15,8 @@ const Index: React.FC = () => {
   // Links dos tutoriais fixos, sem funcionalidade de edição
   const tutorialLinks = {
     max: 'https://files.fm/f/p847dc69wa',
-    disney: 'https://files.fm/f/yk3uq7jphs', // Link atualizado aqui
-    ubook: 'https://files.fm/f/k3g4r5stk9',
+    disney: 'https://files.fm/f/yk3uq7jphs',
+    ubook: 'https://files.fm/f/5t72afyz8q', // Link atualizado aqui
   };
 
   const filteredActiveApps = useMemo(() => {
