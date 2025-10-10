@@ -96,7 +96,7 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground; /* Removido bg-background para que a imagem de fundo seja visível */
     font-family: 'Inter', sans-serif;
     background-image: url('https://i.postimg.cc/X7fnFXGz/unnamed.png');
     background-size: cover;

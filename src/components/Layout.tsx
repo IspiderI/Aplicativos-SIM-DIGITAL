@@ -6,7 +6,7 @@ interface LayoutProps {
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
   return (
-    <div className="min-h-screen flex flex-col bg-sky-50 text-slate-800 font-inter">
+    <div className="min-h-screen flex flex-col bg-sky-50/80 text-slate-800 font-inter backdrop-blur-md">
       {children}
     </div>
   );
