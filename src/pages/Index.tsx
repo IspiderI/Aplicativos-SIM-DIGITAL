@@ -1,46 +1,23 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import Layout from '@/components/Layout';
 import Header from '@/components/Header';
 import Navbar from '@/components/Navbar';
 import AppCard from '@/components/AppCard';
 import InfoCard from '@/components/InfoCard';
-import EditLinksModal from '@/components/EditLinksModal';
 import Footer from '@/components/Footer';
 import { activeApps, deactivatedApps } from '@/data/apps';
 import { internalInfo } from '@/data/internalInfo';
 
-const LOCAL_STORAGE_KEY = 'tutorialLinks';
-
 const Index: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'active' | 'deactivated' | 'internal'>('active');
   const [searchTerm, setSearchTerm] = useState<string>('');
-  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   
-  // Initialize tutorialLinks from localStorage or use default values
-  const [tutorialLinks, setTutorialLinks] = useState(() => {
-    if (typeof window !== 'undefined') {
-      const savedLinks = localStorage.getItem(LOCAL_STORAGE_KEY);
-      return savedLinks
-        ? JSON.parse(savedLinks)
-        : {
-            max: 'https://files.fm/f/25b3w6863h',
-            disney: 'https://files.fm/f/25b3w6863h',
-            ubook: 'https://files.fm/f/k3g4r5stk9',
-          };
-    }
-    return {
-      max: 'https://files.fm/f/25b3w6863h',
-      disney: 'https://files.fm/f/25b3w6863h',
-      ubook: 'https://files.fm/f/k3g4r5stk9',
-    };
-  });
-
-  // Save tutorialLinks to localStorage whenever they change
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(tutorialLinks));
-    }
-  }, [tutorialLinks]);
+  // Links dos tutoriais fixos, sem funcionalidade de edição
+  const tutorialLinks = {
+    max: 'https://files.fm/f/25b3w6863h',
+    disney: 'https://files.fm/f/25b3w6863h',
+    ubook: 'https://files.fm/f/k3g4r5stk9',
+  };
 
   const filteredActiveApps = useMemo(() => {
     if (!searchTerm) return activeApps;
@@ -73,10 +50,6 @@ const Index: React.FC = () => {
     );
   }, [searchTerm]);
 
-  const handleSaveLinks = (newLinks: { max: string; disney: string; ubook: string }) => {
-    setTutorialLinks(newLinks);
-  };
-
   return (
     <Layout>
       <Header />
@@ -86,7 +59,7 @@ const Index: React.FC = () => {
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
         tutorialLinks={tutorialLinks}
-        onEditLinksClick={() => setIsModalOpen(true)}
+        // onEditLinksClick removido
       />
 
       <main className="container mx-auto px-6 py-12 flex-grow">
@@ -123,12 +96,7 @@ const Index: React.FC = () => {
 
       <Footer />
 
-      <EditLinksModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        initialLinks={tutorialLinks}
-        onSave={handleSaveLinks}
-      />
+      {/* EditLinksModal removido */}
     </Layout>
   );
 };

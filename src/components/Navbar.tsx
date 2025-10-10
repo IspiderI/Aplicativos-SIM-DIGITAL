@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Search, ChevronDown, Pencil } from 'lucide-react';
+import React from 'react'; // Removido useState
+import { Search, ChevronDown } from 'lucide-react'; // Removido Pencil
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
@@ -10,7 +10,7 @@ interface NavbarProps {
   searchTerm: string;
   onSearchChange: (term: string) => void;
   tutorialLinks: { max: string; disney: string; ubook: string };
-  onEditLinksClick: () => void;
+  // onEditLinksClick removido
 }
 
 const Navbar: React.FC<NavbarProps> = ({
@@ -19,7 +19,7 @@ const Navbar: React.FC<NavbarProps> = ({
   searchTerm,
   onSearchChange,
   tutorialLinks,
-  onEditLinksClick,
+  // onEditLinksClick removido
 }) => {
   const getPlaceholder = () => {
     switch (activeTab) {
@@ -100,13 +100,7 @@ const Navbar: React.FC<NavbarProps> = ({
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <Button
-            onClick={onEditLinksClick}
-            title="Editar links dos tutoriais"
-            className="p-2 bg-white/80 rounded-full shadow hover:bg-slate-200 transition"
-          >
-            <Pencil className="h-5 w-5 text-slate-600" />
-          </Button>
+          {/* Botão de edição de links removido */}
         </nav>
       </div>
     </div>
