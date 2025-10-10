@@ -14,7 +14,7 @@ const Index: React.FC = () => {
   
   // Links dos tutoriais fixos, sem funcionalidade de edição
   const tutorialLinks = {
-    max: 'https://files.fm/f/25b3w6863h',
+    max: 'https://files.fm/f/p847dc69wa', // Link atualizado aqui
     disney: 'https://files.fm/f/25b3w6863h',
     ubook: 'https://files.fm/f/k3g4r5stk9',
   };
@@ -59,7 +59,6 @@ const Index: React.FC = () => {
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
         tutorialLinks={tutorialLinks}
-        // onEditLinksClick removido
       />
 
       <main className="container mx-auto px-6 py-12 flex-grow">
@@ -95,8 +94,6 @@ const Index: React.FC = () => {
       </main>
 
       <Footer />
-
-      {/* EditLinksModal removido */}
     </Layout>
   );
 };
