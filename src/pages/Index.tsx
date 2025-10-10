@@ -14,8 +14,8 @@ const Index: React.FC = () => {
   
   // Links dos tutoriais fixos, sem funcionalidade de edição
   const tutorialLinks = {
-    max: 'https://files.fm/f/p847dc69wa', // Link atualizado aqui
-    disney: 'https://files.fm/f/25b3w6863h',
+    max: 'https://files.fm/f/p847dc69wa',
+    disney: 'https://files.fm/f/yk3uq7jphs', // Link atualizado aqui
     ubook: 'https://files.fm/f/k3g4r5stk9',
   };
 
