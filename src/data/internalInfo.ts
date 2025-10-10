@@ -1,78 +1,102 @@
-export const internalInfo = [
+export interface InternalInfoSection {
+  title: string;
+  content: {
+    heading?: string;
+    text?: string;
+    list?: string[];
+    links?: { label: string; href: string; target?: string }[];
+    credentials?: { label: string; value: string }[];
+    note?: string;
+  }[];
+}
+
+export const internalInfo: InternalInfoSection[] = [
   {
-    title: 'Informações Gerais',
+    title: 'Instruções de Ativação Detalhadas',
     content: [
       {
-        heading: 'Acesso ao Painel Administrativo',
-        text: 'Use as credenciais abaixo para acessar o painel de controle principal.',
-        credentials: [
-          { label: 'Usuário', value: 'admin@example.com' },
-          { label: 'Senha', value: '12345' }, // Senha atualizada aqui
+        heading: 'OLÉ TV / SIM TV',
+        text: 'Ativação direta, não precisa da PlayHub.',
+        list: [
+          'Acessar a extranet da OLÉ TV.',
+          'Procurar o cliente em "comercial".',
+          'Clicar no plano de TV do cliente.',
+          'Clicar em "resgatar a senha por email".',
+          'Cliente receberá o email para criar a senha (deve conter maiúscula, número e caractere especial).',
+          'O login no app é o e-mail do cadastro e a senha criada.',
+          'Permite 4 telas.',
         ],
       },
       {
-        heading: 'Servidores e Redes',
-        text: 'Detalhes sobre a infraestrutura de rede e servidores.',
+        heading: 'Max (via PlayHub)',
         list: [
-          'Servidor Principal: IP 192.168.1.1',
-          'Servidor de Backup: IP 192.168.1.2',
-          'Rede Wi-Fi: SSID "MinhaRede", Senha "RedeSegura123"',
+          'Habilitar o cliente no Portal do Assinante com o número de telefone correto.',
+          'Cliente informa o código de segurança recebido via SMS.',
+          'Salvar a ativação no portal.',
+          'No app Max, cliente clica em "Entrar" -> "Conectar com seu provedor".',
+          'Pesquisar e selecionar "PlayHub".',
+          'Selecionar o provedor "SIM DIGITAL MIL TELECOM".',
+          'Login será: Usuário: CPF (só números), Senha: CPF (só números).',
+          'Permite 2 telas.',
         ],
       },
+      {
+        heading: 'Disney+ (via PlayHub)',
+        list: [
+          'Habilitar o cliente no Portal do Assinante com o número de telefone correto.',
+          'Cliente recebe SMS com o link de ativação (ativefacil.com.br).',
+          'No link, informa o número de telefone e o código de segurança recebido.',
+          'Clica em "Ativar" e é redirecionado para o site da Disney para criar a conta com e-mail e senha.',
+          'Aceita os termos para finalizar.',
+          'Permite 2 telas.',
+        ],
+      },
+      {
+        heading: 'Ubook (via PlayHub)',
+        text: 'Ativação automática via link, não precisa habilitar no portal.',
+        list: [
+          'Cliente acessa o link de ativação.',
+          'Informa o CPF, depois e-mail e cria uma senha.',
+          'Clica em "Finalizar" e baixa o app Ubook Plus.',
+        ],
+      },
+      {
+        heading: 'Paramount+ / WatchTV',
+        text: 'Ativação direta, não precisa da PlayHub.',
+        list: [
+          'Enviar o link de ativação da Watch para o cliente.',
+          'Cliente clica em "Ativar Conta" e digita o e-mail cadastrado.',
+          'Receberá um e-mail da Watch para criar o cadastro (login e senha).',
+          'Após criar, pode baixar o app Watch e entrar com os dados. A Paramount estará dentro.',
+          'Permite 1 tela.',
+        ],
+      },
+    ],
+  },
+  {
+    title: 'Links e Acessos Internos',
+    content: [
       {
         heading: 'Links Úteis',
         links: [
-          { label: 'Documentação Interna', href: 'https://docs.example.com' },
-          { label: 'Portal de Suporte', href: 'https://support.example.com' },
+          { label: 'Portal do Assinante', href: 'https://www.portaldoassinante.com/miltelecom/login', target: '_blank' },
+          { label: 'Ativação Paramount/Watch (Cliente)', href: 'https://play.watch.tv.br/login', target: '_blank' },
+          { label: 'Ativação Ubook (Cliente)', href: 'https://plus.ubook.com/activate', target: '_blank' },
+          { label: 'Referência Como Logar', href: 'https://comologar.com.br/', target: '_blank' },
+          { label: 'Tutoriais Watch Brasil', href: 'https://watchbrasil.notion.site/Tutoriais-de-Uso-Plataforma-7e3b0380c64844e5b080f8be33523fd9', target: '_blank' },
         ],
       },
       {
-        note: 'Lembre-se de manter todas as credenciais em segurança e atualizá-las regularmente.'
-      }
-    ],
-  },
-  {
-    title: 'Procedimentos Operacionais Padrão (POP)',
-    content: [
-      {
-        heading: 'POP de Atendimento ao Cliente',
-        text: 'Guia passo a passo para o atendimento de chamados de clientes.',
-        list: [
-          'Receber chamado e registrar no sistema.',
-          'Identificar o problema e consultar a base de conhecimento.',
-          'Resolver o problema ou escalar para o nível 2.',
-          'Finalizar o chamado e coletar feedback.',
+        heading: 'Portais Administrativos (Avisar antes!)',
+        credentials: [
+          { label: 'WatchTV', value: 'provedor.watch.tv.br\nLogin: lsantos@valedoitajai.sim.digital\nSenha: Sim@2025' },
+          { label: 'OLÉ/SIM TV', value: 'extranet.oletelecom.com.br/login.php\nLogin: joaosilverio\nSenha: Simdigital@2025' },
+          { label: 'PlayHub (Emergência)', value: 'playhub.com.br/app/login\nLogin: lsantos@valedoitajai.sim.digital\nSenha: Simdigital@2025' },
         ],
       },
       {
-        heading: 'POP de Manutenção de Sistemas',
-        text: 'Instruções para a realização de manutenções preventivas e corretivas.',
-        list: [
-          'Verificar logs de sistema diariamente.',
-          'Realizar backups semanais.',
-          'Aplicar atualizações de segurança mensalmente.',
-        ],
-      },
-    ],
-  },
-  {
-    title: 'Contato e Suporte',
-    content: [
-      {
-        heading: 'Equipe de TI',
-        text: 'Contatos da equipe de tecnologia.',
-        list: [
-          'João Silva (Gerente de TI): joao.silva@example.com, Ramal 101',
-          'Maria Souza (Suporte Técnico): maria.souza@example.com, Ramal 102',
-        ],
-      },
-      {
-        heading: 'Fornecedores Externos',
-        text: 'Informações de contato de fornecedores críticos.',
-        links: [
-          { label: 'Suporte de Hospedagem', href: 'tel:+18001234567' },
-          { label: 'Suporte de Software X', href: 'mailto:support@softwarex.com' },
-        ],
+        heading: 'Observações',
+        note: 'OLETV e Paramount/WatchTV não precisam ser ativadas na PlayHub, a ativação é direta.',
       },
     ],
   },
