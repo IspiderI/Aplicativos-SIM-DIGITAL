@@ -1,1075 +1,461 @@
-import { AppData } from '@/components/AppCard'; // Importação corrigida para AppData
+export interface AppCardProps {
+  id: string;
+  status: 'active' | 'deactivated';
+  title: string;
+  description: string;
+  imageSrc: string;
+  imageAlt: string;
+  buttons: {
+    label: string;
+    href: string;
+    target?: string;
+    disabled?: boolean;
+    variant: 'primary' | 'secondary';
+  }[];
+}
 
-export const activeApps: AppData[] = [
+export const activeApps: AppCardProps[] = [
+  {
+    id: 'ole-tv',
+    status: 'active',
+    title: 'OLÉ TV / SIM TV',
+    description: 'Receba o link de ativação no seu e-mail, crie sua senha (com maiúscula, número e caractere especial) e acesse com seu e-mail. Permite 4 telas simultâneas.',
+    imageSrc: 'https://sismil.com.br/wp-content/uploads/2024/02/sim-tv-1.png',
+    imageAlt: 'Ícone OLÉ TV',
+    buttons: [
+      { label: 'ATIVAÇÃO VIA E-MAIL', href: '#', disabled: true, variant: 'secondary' },
+    ],
+  },
   {
     id: 'max',
+    status: 'active',
     title: 'Max',
-    description: 'Permite somente 1 tela',
-    icon: '/images/max.png',
+    description: 'Ativação via Portal do Assinante. No app, use "SIM DIGITAL MIL TELECOM" como provedor e seu CPF (sem pontos) como usuário e senha. Permite 2 telas simultâneas.',
+    imageSrc: 'https://logodownload.org/wp-content/uploads/2023/05/max-logo-5.png',
+    imageAlt: 'Ícone Max',
     buttons: [
-      { label: 'Acessar Max', href: 'https://play.max.com/profile', variant: 'primary' },
-      { label: 'Tutorial Max', href: 'https://files.fm/f/p847dc69wa', variant: 'secondary' },
+      { label: 'ATIVAR VIA PORTAL', href: 'https://www.portaldoassinante.com/miltelecom/login', target: '_blank', variant: 'primary' },
     ],
   },
   {
-    id: 'disney',
+    id: 'disney-plus',
+    status: 'active',
     title: 'Disney+',
-    description: 'Permite 4 telas simultâneas',
-    icon: '/images/disney.png',
+    description: 'Ative no Portal do Assinante, receba um SMS com o link ativefacil.com.br, siga os passos e crie sua conta no site da Disney. Permite 2 telas simultâneas.',
+    imageSrc: 'https://logodownload.org/wp-content/uploads/2020/11/disney-plus-logo-1.png',
+    imageAlt: 'Ícone Disney+',
     buttons: [
-      { label: 'Acessar Disney+', href: 'https://www.disneyplus.com/pt-br', variant: 'primary' },
-      { label: 'Tutorial Disney+', href: 'https://files.fm/f/yk3uq7jphs', variant: 'secondary' },
+      { label: 'ATIVAR VIA PORTAL', href: 'https://www.portaldoassinante.com/miltelecom/login', target: '_blank', variant: 'primary' },
+      { label: 'LINK DE ATIVAÇÃO SMS', href: 'https://ativefacil.com.br/', target: '_blank', variant: 'secondary' },
     ],
   },
   {
-    id: 'star',
-    title: 'Star+',
-    description: 'Permite 4 telas simultâneas',
-    icon: '/images/star.png',
+    id: 'ubook-plus',
+    status: 'active',
+    title: 'Ubook Plus',
+    description: 'Acesse o link de ativação, informe seu CPF, e-mail e crie uma senha para acessar o app Ubook Plus.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/Ubook-Plus-qqmkqahb4lwniz8xv9fikgca38ugentkrae045513k.png',
+    imageAlt: 'Ícone Ubook Plus',
     buttons: [
-      { label: 'Acessar Star+', href: 'https://www.starplus.com/pt-br', variant: 'primary' },
-      { label: 'Tutorial Star+', href: 'https://files.fm/f/k3g4r5stk9', variant: 'secondary' },
+      { label: 'ATIVAR UBOOK', href: 'https://plus.ubook.com/activate', target: '_blank', variant: 'primary' },
     ],
   },
   {
-    id: 'prime',
-    title: 'Prime Video',
-    description: 'Permite 3 telas simultâneas',
-    icon: '/images/prime.png',
-    buttons: [
-      { label: 'Acessar Prime Video', href: 'https://www.primevideo.com/', variant: 'primary' },
-      { label: 'Tutorial Prime Video', href: 'https://files.fm/f/k3g4r5stk9', variant: 'secondary' },
-    ],
-  },
-  {
-    id: 'netflix',
-    title: 'Netflix',
-    description: 'Permite 4 telas simultâneas',
-    icon: '/images/netflix.png',
-    buttons: [
-      { label: 'Acessar Netflix', href: 'https://www.netflix.com/br/', variant: 'primary' },
-      { label: 'Tutorial Netflix', href: 'https://files.fm/f/k3g4r5stk9', variant: 'secondary' },
-    ],
-  },
-  {
-    id: 'globoplay',
-    title: 'Globoplay',
-    description: 'Permite 4 telas simultâneas',
-    icon: '/images/globoplay.png',
-    buttons: [
-      { label: 'Acessar Globoplay', href: 'https://globoplay.globo.com/', variant: 'primary' },
-      { label: 'Tutorial Globoplay', href: 'https://files.fm/f/k3g4r5stk9', variant: 'secondary' },
-    ],
-  },
-  {
-    id: 'telecine',
-    title: 'Telecine',
-    description: 'Permite 3 telas simultâneas',
-    icon: '/images/telecine.png',
-    buttons: [
-      { label: 'Acessar Telecine', href: 'https://www.telecine.com.br/', variant: 'primary' },
-      { label: 'Tutorial Telecine', href: 'https://files.fm/f/k3g4r5stk9', variant: 'secondary' },
-    ],
-  },
-  {
-    id: 'hbo',
-    title: 'HBO Max',
-    description: 'Permite 3 telas simultâneas',
-    icon: '/images/hbo.png',
-    buttons: [
-      { label: 'Acessar HBO Max', href: 'https://play.hbomax.com/', variant: 'primary' },
-      { label: 'Tutorial HBO Max', href: 'https://files.fm/f/k3g4r5stk9', variant: 'secondary' },
-    ],
-  },
-  {
-    id: 'paramount',
+    id: 'paramount-plus',
+    status: 'active',
     title: 'Paramount+',
-    description: 'Permite 3 telas simultâneas',
-    icon: '/images/paramount.png',
+    description: 'Ativação pela Watch. Clique em "Ativar Conta" no link, insira seu e-mail para receber o link de cadastro e criar seu login. Permite 1 tela simultânea.',
+    imageSrc: 'https://logodownload.org/wp-content/uploads/2021/08/paramount-plus-logo.png',
+    imageAlt: 'Ícone Paramount+',
     buttons: [
-      { label: 'Acessar Paramount+', href: 'https://www.paramountplus.com/br/', variant: 'primary' },
-      { label: 'Tutorial Paramount+', href: 'https://files.fm/f/k3g4r5stk9', variant: 'secondary' },
+      { label: 'ATIVAR PARAMOUNT+', href: 'https://play.watch.tv.br/ative', target: '_blank', variant: 'primary' },
     ],
   },
   {
-    id: 'directvgo',
-    title: 'Directv Go',
-    description: 'Permite 2 telas simultâneas',
-    icon: '/images/directvgo.png',
+    id: 'portal-assinante',
+    status: 'active',
+    title: 'PORTAL DO ASSINANTE',
+    description: 'Uma plataforma que você gerencia suas assinaturas. Autonomia para acessar e escolher mensalmente os diferentes aplicativos disponíveis de acordo com o plano contratado com seu provedor.',
+    imageSrc: '', // No specific image for this card in original HTML, will use a placeholder if needed
+    imageAlt: 'Ícone Portal do Assinante',
     buttons: [
-      { label: 'Acessar Directv Go', href: 'https://www.directvgo.com/br/', variant: 'primary' },
-      { label: 'Tutorial Directv Go', href: 'https://files.fm/f/k3g4r5stk9', variant: 'secondary' },
+      { label: 'PRIMEIRO ACESSO', href: 'https://drive.google.com/file/d/1gCOWqgBSUkuA5teDO-q6ySYg4TRVzkKw/view?usp=sharing', target: '_blank', variant: 'primary' },
     ],
   },
   {
-    id: 'starzplay',
-    title: 'Starzplay',
-    description: 'Permite 4 telas simultâneas',
-    icon: '/images/starzplay.png',
+    id: 'watch-brasil',
+    status: 'active',
+    title: 'Watch Brasil',
+    description: 'Plataforma de streaming que agrega filmes, séries, canais ao vivo e conteúdos de parceiros como HBO Max e UOL Leia+.',
+    imageSrc: 'https://watch.tv.br/assets/img/logo.png',
+    imageAlt: 'Ícone Watch Brasil',
     buttons: [
-      { label: 'Acessar Starzplay', href: 'https://www.starz.com/br/pt/', variant: 'primary' },
-      { label: 'Tutorial Starzplay', href: 'https://files.fm/f/k3g4r5stk9', variant: 'secondary' },
+      { label: 'ACESSO WEB E APP', href: 'https://watchbrasil.notion.site/Acesso-Watch-22409a82650c44439733a41cd2f0d1b4', target: '_blank', variant: 'primary' },
+      { label: 'ACESSO TV', href: 'https://watchbrasil.notion.site/Acesso-TV-29c54622b7d448ec8523c1c4f570a01d', target: '_blank', variant: 'secondary' },
+    ],
+  },
+  {
+    id: 'uol-leia-banca',
+    status: 'active',
+    title: 'UOL Leia+ Banca',
+    description: 'Leia jornais e revistas de forma ilimitada. As principais publicações do Brasil e do mundo na palma da sua mão.',
+    imageSrc: 'https://leiamais.uol.com.br/static/leiamais/2021/img/logo-leia-mais-uol-banca.png',
+    imageAlt: 'Ícone UOL Leia+ Banca',
+    buttons: [
+      { label: 'PRIMEIRO ACESSO', href: 'https://watchbrasil.notion.site/Primeiro-Acesso-60a638b97c274f1791559888636e788e', target: '_blank', variant: 'primary' },
+    ],
+  },
+  {
+    id: 'stingray',
+    status: 'active',
+    title: 'Stingray',
+    description: 'Curta os melhores canais de música com áudio digital de alta qualidade e cante junto com o catálogo de karaokê.',
+    imageSrc: 'https://images.squarespace-cdn.com/content/v1/5805178f5016e1a7243c49e7/1591104332997-PL8AGP5V31CC5GZ53JBN/Stingray+Logo.png',
+    imageAlt: 'Ícone Stingray',
+    buttons: [
+      { label: 'STINGRAY MÚSICA', href: 'https://watchbrasil.notion.site/Stingray-M-sica-44a6730075574c82a7f5dcf441e8886a', target: '_blank', variant: 'primary' },
+      { label: 'STINGRAY KARAOKÊ', href: 'https://watchbrasil.notion.site/Stingray-Karaok-6b582a8565174542a25a2e519e6005b7', target: '_blank', variant: 'secondary' },
+    ],
+  },
+  {
+    id: 'deezer',
+    status: 'active',
+    title: 'DEEZER',
+    description: 'Um serviço de streaming de áudio com mais de 90 milhões de faixas e 100 milhões de playlists em seu acervo.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/DEEZER-1-r0h4xazg643s3y7w4o065a3c2005w6e0h2x6r9y0gk.png',
+    imageAlt: 'Ícone DEEZER',
+    buttons: [
+      { label: 'PRIMEIRO ACESSO', href: 'https://drive.google.com/file/d/1_iJY1l0jootSib6QnIYjUxSWWCtT4b4C/view?usp=sharing', target: '_blank', variant: 'primary' },
+      { label: 'SEM RECEBIMENTO DO LINK', href: 'https://drive.google.com/file/d/1YBrdVj2hlURiuEZrcOeFuJDg-7JLW2D9/view', target: '_blank', variant: 'secondary' },
     ],
   },
   {
     id: 'looke',
-    title: 'Looke',
-    description: 'Permite 3 telas simultâneas',
-    icon: '/images/looke.png',
+    status: 'active',
+    title: 'LOOKE',
+    description: 'Uma plataforma brasileira de streaming de filmes e séries premiados por assinatura.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/Design-sem-nome-1-r5utkbxpzwdc1hci9xyizagel2upex9s9um4x657sk.png',
+    imageAlt: 'Ícone LOOKE',
     buttons: [
-      { label: 'Acessar Looke', href: 'https://www.looke.com.br/', variant: 'primary' },
-      { label: 'Tutorial Looke', href: 'https://files.fm/f/k3g4r5stk9', variant: 'secondary' },
+      { label: 'PRIMEIRO ACESSO', href: 'https://drive.google.com/file/d/11VxynQYAWMliLgh9VY-iUAGgv8O5tLUW/view?usp=sharing', target: '_blank', variant: 'primary' },
+      { label: 'ACESSO TV', href: 'https://drive.google.com/file/d/1iDzWihltLiHyX-Lw1d2KEnztIMpv-Nwx/view?usp=sharing', target: '_blank', variant: 'secondary' },
     ],
   },
   {
-    id: 'discovery',
-    title: 'Discovery+',
-    description: 'Permite 4 telas simultâneas',
-    icon: '/images/discovery.png',
+    id: 'kaspersky',
+    status: 'active',
+    title: 'KASPERSKY',
+    description: 'Obtenha tecnologia de segurança de ponta que protege tudo o que você faz online.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/Imagem333-qqwwslxdbrpv8h95gj2ctxzzufyh79c2n099q391ao.png',
+    imageAlt: 'Ícone KASPERSKY',
     buttons: [
-      { label: 'Acessar Discovery+', href: 'https://www.discoveryplus.com.br/', variant: 'primary' },
-      { label: 'Tutorial Discovery+', href: 'https://files.fm/f/k3g4r5stk9', variant: 'secondary' },
+      { label: 'ACESSO COMPUTADOR', href: 'https://drive.google.com/file/d/1PrV-MAikN5mUm4BROcOHYUZ-2qkIAQoj/view?usp=sharing', target: '_blank', variant: 'primary' },
+      { label: 'ACESSO CELULAR ANDROID', href: 'https://drive.google.com/file/d/1N8wxqQEMG_p--5ZDqlhJYZtNCUsBvwVm/view?usp=sharing', target: '_blank', variant: 'secondary' },
+      { label: 'ACESSO CELULAR APPLE', href: 'https://drive.google.com/file/d/1WDiWXE8-I-GWHG6y7Z13uZDkQjXJvDPm/view?usp=sharing', target: '_blank', variant: 'secondary' },
     ],
   },
   {
-    id: 'mubi',
-    title: 'Mubi',
-    description: 'Permite 2 telas simultâneas',
-    icon: '/images/mubi.png',
+    id: 'hbo-max',
+    status: 'active',
+    title: 'HBO MAX',
+    description: 'Um serviço de vídeo sob demanda global que traz diversão para a família toda com filmes, séries e muito mais.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/1-r8jys2uz7fr6fy4fqes9atibqulkzv80akebauaaj4.png',
+    imageAlt: 'Ícone HBO MAX',
     buttons: [
-      { label: 'Acessar Mubi', href: 'https://mubi.com/', variant: 'primary' },
-      { label: 'Tutorial Mubi', href: 'https://files.fm/f/k3g4r5stk9', variant: 'secondary' },
+      { label: 'PRIMEIRO ACESSO', href: 'https://drive.google.com/file/d/1kHCbxVpGJv9kFjt5fbfjtMUI8OPqczIF/view?usp=sharing', target: '_blank', variant: 'primary' },
+      { label: 'JÁ TENHO CONTA', href: 'https://drive.google.com/file/d/1uuEYf-X1WXKMVu4Mi3vyzq3t382L8ddu/view?usp=sharing', target: '_blank', variant: 'secondary' },
+      { label: 'ACESSO TV', href: 'https://drive.google.com/file/d/1FaE6C0X8u_0ecSUcl3CNnXQ4O-SMedpW/view?usp=sharing', target: '_blank', variant: 'secondary' },
     ],
   },
   {
-    id: 'culturafree',
-    title: 'Cultura Play',
-    description: 'Permite 2 telas simultâneas',
-    icon: '/images/culturaplay.png',
+    id: 'nba',
+    status: 'active',
+    title: 'NBA',
+    description: 'Acompanhe de perto a disputa dos Playoffs, a busca pelo MVP e muito mais, com o aplicativo da NBA.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/nba-qqml4jp6s5f7m2jgmf9tdutyfmkv5ef0pul45802q8.png',
+    imageAlt: 'Ícone NBA',
     buttons: [
-      { label: 'Acessar Cultura Play', href: 'https://culturaplay.com.br/', variant: 'primary' },
+      { label: 'PRIMEIRO ACESSO LEAGUE PASS', href: 'https://drive.google.com/file/d/1y8vibbt_uNzg5XJ4P10EmccPV_7xJgxg/view', target: '_blank', variant: 'primary' },
+      { label: 'PRIMEIRO ACESSO TEAM PASS', href: 'https://drive.google.com/file/d/1EoPXl6cb_PQWl8KDJYSpMvJhtykRFNUp/view', target: '_blank', variant: 'secondary' },
     ],
   },
   {
-    id: 'bandplay',
-    title: 'Bandplay',
-    description: 'Permite 2 telas simultâneas',
-    icon: '/images/bandplay.png',
+    id: 'playkids',
+    status: 'active',
+    title: 'PLAYKIDS',
+    description: 'Ofereça diversão, aprendizado e muitos conteúdos para o seu filho com o melhor conteúdo infantil.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/Captura_de_tela_2025-04-07_134116-removebg-preview-r40m7bz4wde4dh9pelj95rkepsmtxjxk55ltfp3d1s.png',
+    imageAlt: 'Ícone PLAYKIDS',
     buttons: [
-      { label: 'Acessar Bandplay', href: 'https://www.band.com.br/bandplay', variant: 'primary' },
+      { label: 'PRIMEIRO ACESSO', href: 'https://drive.google.com/file/d/1Y88KxDNy0CaR228TnLtfS2dx8-FWYL91/view?usp=sharing', target: '_blank', variant: 'primary' },
+      { label: 'ACESSO TV', href: 'https://drive.google.com/file/d/1yZ-JbgTvoWAOpsF-KjbiJt5w4IAeHEJT/view?usp=sharing', target: '_blank', variant: 'secondary' },
     ],
   },
   {
-    id: 'sesc',
-    title: 'Sesc Digital',
-    description: 'Permite 2 telas simultâneas',
-    icon: '/images/sesc.png',
+    id: 'queima-diaria',
+    status: 'active',
+    title: 'QUEIMA DIÁRIA',
+    description: 'Uma plataforma com programas de exercícios para fazer em casa.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/Imagem5555-qqwwwzu97xq1eyvrufbogu5fn6c54eqz8puuckqw9c.png',
+    imageAlt: 'Ícone QUEIMA DIÁRIA',
     buttons: [
-      { label: 'Acessar Sesc Digital', href: 'https://sescdigital.sescsp.org.br/', variant: 'primary' },
+      { label: 'PRIMEIRO ACESSO', href: 'https://drive.google.com/file/d/1EOgJvSWtw8mxtj1PFR5h131L-LWPBYhU/view?usp=sharing', target: '_blank', variant: 'primary' },
     ],
   },
   {
-    id: 'spcineplay',
-    title: 'Spcine Play',
-    description: 'Permite 2 telas simultâneas',
-    icon: '/images/spcineplay.png',
+    id: 'smart-content',
+    status: 'active',
+    title: 'SMART CONTENT',
+    description: 'Aprenda a qualquer hora, em qualquer lugar com uma grande biblioteca de conteúdos resumidos para facilitar o seu dia a dia.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/Imagem666-qqwwynzxdc0e20ge35bsweyxnu3mt1dsszlx2a9p74.png',
+    imageAlt: 'Ícone SMART CONTENT',
     buttons: [
-      { label: 'Acessar Spcine Play', href: 'https://spcineplay.com.br/', variant: 'primary' },
+      { label: 'PRIMEIRO ACESSO', href: 'https://drive.google.com/file/d/11ukL-ymd0mDLHyVKzz8x_GfnemZ44DBR/view?usp=sharing', target: '_blank', variant: 'primary' },
     ],
   },
   {
-    id: 'petrobras',
-    title: 'Petrobras Cultural',
-    description: 'Permite 2 telas simultâneas',
-    icon: '/images/petrobras.png',
+    id: 'zen',
+    status: 'active',
+    title: 'ZEN',
+    description: 'Descubra uma ampla variedade de meditações guiadas, exercícios de respiração e músicas relaxantes, tudo em um único aplicativo.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/Icon-Zen-SVG-_2_-qogeb5ojzdngpkxxg0bwehfn1nyh3uvvo50kem113k.png',
+    imageAlt: 'Ícone ZEN',
     buttons: [
-      { label: 'Acessar Petrobras Cultural', href: 'https://petrobras.com.br/cultura', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'libreflix',
-    title: 'Libreflix',
-    description: 'Permite 2 telas simultâneas',
-    icon: '/images/libreflix.png',
-    buttons: [
-      { label: 'Acessar Libreflix', href: 'https://libreflix.org/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'vix',
-    title: 'Vix',
-    description: 'Permite 2 telas simultâneas',
-    icon: '/images/vix.png',
-    buttons: [
-      { label: 'Acessar Vix', href: 'https://www.vix.com/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'plutotv',
-    title: 'Pluto TV',
-    description: 'Permite 2 telas simultâneas',
-    icon: '/images/plutotv.png',
-    buttons: [
-      { label: 'Acessar Pluto TV', href: 'https://pluto.tv/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'plex',
-    title: 'Plex',
-    description: 'Permite 2 telas simultâneas',
-    icon: '/images/plex.png',
-    buttons: [
-      { label: 'Acessar Plex', href: 'https://www.plex.tv/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'crunchyroll',
-    title: 'Crunchyroll',
-    description: 'Permite 2 telas simultâneas',
-    icon: '/images/crunchyroll.png',
-    buttons: [
-      { label: 'Acessar Crunchyroll', href: 'https://www.crunchyroll.com/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'funimation',
-    title: 'Funimation',
-    description: 'Permite 2 telas simultâneas',
-    icon: '/images/funimation.png',
-    buttons: [
-      { label: 'Acessar Funimation', href: 'https://www.funimation.com/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'adobereader',
-    title: 'Adobe Reader',
-    description: 'Leitor de PDF',
-    icon: '/images/adobereader.png',
-    buttons: [
-      { label: 'Baixar Adobe Reader', href: 'https://get.adobe.com/br/reader/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'winrar',
-    title: 'WinRAR',
-    description: 'Compactador de arquivos',
-    icon: '/images/winrar.png',
-    buttons: [
-      { label: 'Baixar WinRAR', href: 'https://www.winrar.com/start.html?&L=9', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'anydesk',
-    title: 'AnyDesk',
-    description: 'Acesso remoto',
-    icon: '/images/anydesk.png',
-    buttons: [
-      { label: 'Baixar AnyDesk', href: 'https://anydesk.com/pt/downloads/windows', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'teamviewer',
-    title: 'TeamViewer',
-    description: 'Acesso remoto',
-    icon: '/images/teamviewer.png',
-    buttons: [
-      { label: 'Baixar TeamViewer', href: 'https://www.teamviewer.com/pt-br/download/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'discord',
-    title: 'Discord',
-    description: 'Comunicação por voz e texto',
-    icon: '/images/discord.png',
-    buttons: [
-      { label: 'Baixar Discord', href: 'https://discord.com/download', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'spotify',
-    title: 'Spotify',
-    description: 'Streaming de música',
-    icon: '/images/spotify.png',
-    buttons: [
-      { label: 'Baixar Spotify', href: 'https://www.spotify.com/br/download/windows/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'vlc',
-    title: 'VLC Media Player',
-    description: 'Reprodutor de mídia',
-    icon: '/images/vlc.png',
-    buttons: [
-      { label: 'Baixar VLC', href: 'https://www.videolan.org/vlc/index.pt-BR.html', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'chrome',
-    title: 'Google Chrome',
-    description: 'Navegador de internet',
-    icon: '/images/chrome.png',
-    buttons: [
-      { label: 'Baixar Chrome', href: 'https://www.google.com/intl/pt-BR/chrome/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'firefox',
-    title: 'Mozilla Firefox',
-    description: 'Navegador de internet',
-    icon: '/images/firefox.png',
-    buttons: [
-      { label: 'Baixar Firefox', href: 'https://www.mozilla.org/pt-BR/firefox/new/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'edge',
-    title: 'Microsoft Edge',
-    description: 'Navegador de internet',
-    icon: '/images/edge.png',
-    buttons: [
-      { label: 'Baixar Edge', href: 'https://www.microsoft.com/pt-br/edge', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'opera',
-    title: 'Opera',
-    description: 'Navegador de internet',
-    icon: '/images/opera.png',
-    buttons: [
-      { label: 'Baixar Opera', href: 'https://www.opera.com/pt-br', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'brave',
-    title: 'Brave',
-    description: 'Navegador de internet',
-    icon: '/images/brave.png',
-    buttons: [
-      { label: 'Baixar Brave', href: 'https://brave.com/pt-br/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'tor',
-    title: 'Tor Browser',
-    description: 'Navegador de internet (privado)',
-    icon: '/images/tor.png',
-    buttons: [
-      { label: 'Baixar Tor Browser', href: 'https://www.torproject.org/download/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'whatsapp',
-    title: 'WhatsApp Desktop',
-    description: 'Mensageiro para desktop',
-    icon: '/images/whatsapp.png',
-    buttons: [
-      { label: 'Baixar WhatsApp', href: 'https://www.whatsapp.com/download', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'telegram',
-    title: 'Telegram Desktop',
-    description: 'Mensageiro para desktop',
-    icon: '/images/telegram.png',
-    buttons: [
-      { label: 'Baixar Telegram', href: 'https://desktop.telegram.org/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'signal',
-    title: 'Signal Desktop',
-    description: 'Mensageiro seguro para desktop',
-    icon: '/images/signal.png',
-    buttons: [
-      { label: 'Baixar Signal', href: 'https://signal.org/download/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'zoom',
-    title: 'Zoom',
-    description: 'Videoconferência',
-    icon: '/images/zoom.png',
-    buttons: [
-      { label: 'Baixar Zoom', href: 'https://zoom.us/download', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'skype',
-    title: 'Skype',
-    description: 'Videoconferência e chamadas',
-    icon: '/images/skype.png',
-    buttons: [
-      { label: 'Baixar Skype', href: 'https://www.skype.com/pt-br/get-skype/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'googlemeet',
-    title: 'Google Meet',
-    description: 'Videoconferência',
-    icon: '/images/googlemeet.png',
-    buttons: [
-      { label: 'Acessar Google Meet', href: 'https://meet.google.com/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'microsoftteams',
-    title: 'Microsoft Teams',
-    description: 'Colaboração e videoconferência',
-    icon: '/images/microsoftteams.png',
-    buttons: [
-      { label: 'Baixar Microsoft Teams', href: 'https://www.microsoft.com/pt-br/microsoft-teams/download-app', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'obs',
-    title: 'OBS Studio',
-    description: 'Gravação e transmissão de vídeo',
-    icon: '/images/obs.png',
-    buttons: [
-      { label: 'Baixar OBS Studio', href: 'https://obsproject.com/pt-br/download', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'davinciresolve',
-    title: 'DaVinci Resolve',
-    description: 'Edição de vídeo profissional',
-    icon: '/images/davinciresolve.png',
-    buttons: [
-      { label: 'Baixar DaVinci Resolve', href: 'https://www.blackmagicdesign.com/br/products/davinciresolve/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'gimp',
-    title: 'GIMP',
-    description: 'Edição de imagem',
-    icon: '/images/gimp.png',
-    buttons: [
-      { label: 'Baixar GIMP', href: 'https://www.gimp.org/downloads/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'inkscape',
-    title: 'Inkscape',
-    description: 'Editor de gráficos vetoriais',
-    icon: '/images/inkscape.png',
-    buttons: [
-      { label: 'Baixar Inkscape', href: 'https://inkscape.org/release/inkscape-1.2.2/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'blender',
-    title: 'Blender',
-    description: 'Modelagem 3D e animação',
-    icon: '/images/blender.png',
-    buttons: [
-      { label: 'Baixar Blender', href: 'https://www.blender.org/download/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'audacity',
-    title: 'Audacity',
-    description: 'Editor de áudio',
-    icon: '/images/audacity.png',
-    buttons: [
-      { label: 'Baixar Audacity', href: 'https://www.audacityteam.org/download/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'vscode',
-    title: 'VS Code',
-    description: 'Editor de código',
-    icon: '/images/vscode.png',
-    buttons: [
-      { label: 'Baixar VS Code', href: 'https://code.visualstudio.com/download', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'notepad++',
-    title: 'Notepad++',
-    description: 'Editor de texto e código',
-    icon: '/images/notepad++.png',
-    buttons: [
-      { label: 'Baixar Notepad++', href: 'https://notepad-plus-plus.org/downloads/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'sublimetext',
-    title: 'Sublime Text',
-    description: 'Editor de texto e código',
-    icon: '/images/sublimetext.png',
-    buttons: [
-      { label: 'Baixar Sublime Text', href: 'https://www.sublimetext.com/download', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'docker',
-    title: 'Docker Desktop',
-    description: 'Plataforma de contêineres',
-    icon: '/images/docker.png',
-    buttons: [
-      { label: 'Baixar Docker Desktop', href: 'https://www.docker.com/products/docker-desktop/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'virtualbox',
-    title: 'VirtualBox',
-    description: 'Máquina virtual',
-    icon: '/images/virtualbox.png',
-    buttons: [
-      { label: 'Baixar VirtualBox', href: 'https://www.virtualbox.org/wiki/Downloads', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'vmware',
-    title: 'VMware Workstation Player',
-    description: 'Máquina virtual',
-    icon: '/images/vmware.png',
-    buttons: [
-      { label: 'Baixar VMware Player', href: 'https://www.vmware.com/br/products/workstation-player/workstation-player-evaluation.html', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'postman',
-    title: 'Postman',
-    description: 'API Development Environment',
-    icon: '/images/postman.png',
-    buttons: [
-      { label: 'Baixar Postman', href: 'https://www.postman.com/downloads/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'insomnia',
-    title: 'Insomnia',
-    description: 'API Client',
-    icon: '/images/insomnia.png',
-    buttons: [
-      { label: 'Baixar Insomnia', href: 'https://insomnia.rest/download', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'filezilla',
-    title: 'FileZilla',
-    description: 'Cliente FTP',
-    icon: '/images/filezilla.png',
-    buttons: [
-      { label: 'Baixar FileZilla', href: 'https://filezilla-project.org/download.php?type=client', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'cyberduck',
-    title: 'Cyberduck',
-    description: 'Cliente FTP/SFTP/WebDAV/Cloud',
-    icon: '/images/cyberduck.png',
-    buttons: [
-      { label: 'Baixar Cyberduck', href: 'https://cyberduck.io/download/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'putty',
-    title: 'PuTTY',
-    description: 'Cliente SSH/Telnet',
-    icon: '/images/putty.png',
-    buttons: [
-      { label: 'Baixar PuTTY', href: 'https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'termius',
-    title: 'Termius',
-    description: 'Cliente SSH/SFTP',
-    icon: '/images/termius.png',
-    buttons: [
-      { label: 'Baixar Termius', href: 'https://termius.com/download', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'ngrok',
-    title: 'ngrok',
-    description: 'Expor localhost para a internet',
-    icon: '/images/ngrok.png',
-    buttons: [
-      { label: 'Baixar ngrok', href: 'https://ngrok.com/download', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'xampp',
-    title: 'XAMPP',
-    description: 'Servidor web local (Apache, MySQL, PHP, Perl)',
-    icon: '/images/xampp.png',
-    buttons: [
-      { label: 'Baixar XAMPP', href: 'https://www.apachefriends.org/download.html', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'wampserver',
-    title: 'WampServer',
-    description: 'Servidor web local (Apache, MySQL, PHP)',
-    icon: '/images/wampserver.png',
-    buttons: [
-      { label: 'Baixar WampServer', href: 'https://www.wampserver.com/en/download-wampserver-64-bits/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'mamp',
-    title: 'MAMP',
-    description: 'Servidor web local (Apache, MySQL, PHP) para macOS/Windows',
-    icon: '/images/mamp.png',
-    buttons: [
-      { label: 'Baixar MAMP', href: 'https://www.mamp.info/en/downloads/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'nodejs',
-    title: 'Node.js',
-    description: 'Ambiente de execução JavaScript',
-    icon: '/images/nodejs.png',
-    buttons: [
-      { label: 'Baixar Node.js', href: 'https://nodejs.org/en/download/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'python',
-    title: 'Python',
-    description: 'Linguagem de programação',
-    icon: '/images/python.png',
-    buttons: [
-      { label: 'Baixar Python', href: 'https://www.python.org/downloads/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'java',
-    title: 'Java Development Kit (JDK)',
-    description: 'Kit de desenvolvimento Java',
-    icon: '/images/java.png',
-    buttons: [
-      { label: 'Baixar JDK', href: 'https://www.oracle.com/java/technologies/downloads/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'git',
-    title: 'Git',
-    description: 'Sistema de controle de versão',
-    icon: '/images/git.png',
-    buttons: [
-      { label: 'Baixar Git', href: 'https://git-scm.com/downloads', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'githubdesktop',
-    title: 'GitHub Desktop',
-    description: 'Cliente desktop para GitHub',
-    icon: '/images/githubdesktop.png',
-    buttons: [
-      { label: 'Baixar GitHub Desktop', href: 'https://desktop.github.com/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'sourcetree',
-    title: 'SourceTree',
-    description: 'Cliente Git GUI',
-    icon: '/images/sourcetree.png',
-    buttons: [
-      { label: 'Baixar SourceTree', href: 'https://www.sourcetreeapp.com/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'slack',
-    title: 'Slack',
-    description: 'Ferramenta de comunicação para equipes',
-    icon: '/images/slack.png',
-    buttons: [
-      { label: 'Baixar Slack', href: 'https://slack.com/intl/pt-br/downloads/windows', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'trello',
-    title: 'Trello',
-    description: 'Gerenciamento de projetos',
-    icon: '/images/trello.png',
-    buttons: [
-      { label: 'Acessar Trello', href: 'https://trello.com/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'notion',
-    title: 'Notion',
-    description: 'Espaço de trabalho tudo em um',
-    icon: '/images/notion.png',
-    buttons: [
-      { label: 'Baixar Notion', href: 'https://www.notion.so/desktop', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'evernote',
-    title: 'Evernote',
-    description: 'Organizador de notas',
-    icon: '/images/evernote.png',
-    buttons: [
-      { label: 'Baixar Evernote', href: 'https://evernote.com/download', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'lastpass',
-    title: 'LastPass',
-    description: 'Gerenciador de senhas',
-    icon: '/images/lastpass.png',
-    buttons: [
-      { label: 'Baixar LastPass', href: 'https://www.lastpass.com/pt/download', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'bitwarden',
-    title: 'Bitwarden',
-    description: 'Gerenciador de senhas de código aberto',
-    icon: '/images/bitwarden.png',
-    buttons: [
-      { label: 'Baixar Bitwarden', href: 'https://bitwarden.com/download/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'authy',
-    title: 'Authy',
-    description: 'Autenticação de dois fatores',
-    icon: '/images/authy.png',
-    buttons: [
-      { label: 'Baixar Authy', href: 'https://authy.com/download/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'googleauthenticator',
-    title: 'Google Authenticator',
-    description: 'Autenticação de dois fatores',
-    icon: '/images/googleauthenticator.png',
-    buttons: [
-      { label: 'Baixar Google Authenticator', href: 'https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&hl=pt_BR', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'microsoftauthenticator',
-    title: 'Microsoft Authenticator',
-    description: 'Autenticação de dois fatores',
-    icon: '/images/microsoftauthenticator.png',
-    buttons: [
-      { label: 'Baixar Microsoft Authenticator', href: 'https://www.microsoft.com/pt-br/security/mobile-authenticator-app', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'protonvpn',
-    title: 'ProtonVPN',
-    description: 'Rede privada virtual (VPN)',
-    icon: '/images/protonvpn.png',
-    buttons: [
-      { label: 'Baixar ProtonVPN', href: 'https://protonvpn.com/download/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'nordvpn',
-    title: 'NordVPN',
-    description: 'Rede privada virtual (VPN)',
-    icon: '/images/nordvpn.png',
-    buttons: [
-      { label: 'Baixar NordVPN', href: 'https://nordvpn.com/pt-br/download/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'expressvpn',
-    title: 'ExpressVPN',
-    description: 'Rede privada virtual (VPN)',
-    icon: '/images/expressvpn.png',
-    buttons: [
-      { label: 'Baixar ExpressVPN', href: 'https://www.expressvpn.com/pt/download', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'malwarebytes',
-    title: 'Malwarebytes',
-    description: 'Antimalware',
-    icon: '/images/malwarebytes.png',
-    buttons: [
-      { label: 'Baixar Malwarebytes', href: 'https://www.malwarebytes.com/mwb-download', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'avast',
-    title: 'Avast Free Antivirus',
-    description: 'Antivírus gratuito',
-    icon: '/images/avast.png',
-    buttons: [
-      { label: 'Baixar Avast', href: 'https://www.avast.com/pt-br/free-antivirus-download', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'avg',
-    title: 'AVG AntiVirus Free',
-    description: 'Antivírus gratuito',
-    icon: '/images/avg.png',
-    buttons: [
-      { label: 'Baixar AVG', href: 'https://www.avg.com/pt-br/free-antivirus-download', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'ccleaner',
-    title: 'CCleaner',
-    description: 'Otimizador de sistema',
-    icon: '/images/ccleaner.png',
-    buttons: [
-      { label: 'Baixar CCleaner', href: 'https://www.ccleaner.com/ccleaner/download', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'defraggler',
-    title: 'Defraggler',
-    description: 'Desfragmentador de disco',
-    icon: '/images/defraggler.png',
-    buttons: [
-      { label: 'Baixar Defraggler', href: 'https://www.ccleaner.com/defraggler/download', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'recuva',
-    title: 'Recuva',
-    description: 'Recuperação de arquivos',
-    icon: '/images/recuva.png',
-    buttons: [
-      { label: 'Baixar Recuva', href: 'https://www.ccleaner.com/recuva/download', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'speccy',
-    title: 'Speccy',
-    description: 'Informações do sistema',
-    icon: '/images/speccy.png',
-    buttons: [
-      { label: 'Baixar Speccy', href: 'https://www.ccleaner.com/speccy/download', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'hwmonitor',
-    title: 'HWMonitor',
-    description: 'Monitoramento de hardware',
-    icon: '/images/hwmonitor.png',
-    buttons: [
-      { label: 'Baixar HWMonitor', href: 'https://www.cpuid.com/softwares/hwmonitor.html', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'cpuz',
-    title: 'CPU-Z',
-    description: 'Informações da CPU',
-    icon: '/images/cpuz.png',
-    buttons: [
-      { label: 'Baixar CPU-Z', href: 'https://www.cpuid.com/softwares/cpu-z.html', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'gpuz',
-    title: 'GPU-Z',
-    description: 'Informações da GPU',
-    icon: '/images/gpuz.png',
-    buttons: [
-      { label: 'Baixar GPU-Z', href: 'https://www.techpowerup.com/gpuz/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'crystaldiskinfo',
-    title: 'CrystalDiskInfo',
-    description: 'Informações do disco rígido',
-    icon: '/images/crystaldiskinfo.png',
-    buttons: [
-      { label: 'Baixar CrystalDiskInfo', href: 'https://crystalmark.info/en/software/crystaldiskinfo/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'crystaldiskmark',
-    title: 'CrystalDiskMark',
-    description: 'Benchmark de disco rígido',
-    icon: '/images/crystaldiskmark.png',
-    buttons: [
-      { label: 'Baixar CrystalDiskMark', href: 'https://crystalmark.info/en/software/crystaldiskmark/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'aida64',
-    title: 'AIDA64 Extreme',
-    description: 'Informações e diagnóstico do sistema',
-    icon: '/images/aida64.png',
-    buttons: [
-      { label: 'Baixar AIDA64 Extreme', href: 'https://www.aida64.com/downloads', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'hwinfo',
-    title: 'HWiNFO',
-    description: 'Informações e diagnóstico do sistema',
-    icon: '/images/hwinfo.png',
-    buttons: [
-      { label: 'Baixar HWiNFO', href: 'https://www.hwinfo.com/download/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'driverbooster',
-    title: 'Driver Booster',
-    description: 'Atualizador de drivers',
-    icon: '/images/driverbooster.png',
-    buttons: [
-      { label: 'Baixar Driver Booster', href: 'https://www.iobit.com/pt/driver-booster.php', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'snappy_driver_installer',
-    title: 'Snappy Driver Installer Origin',
-    description: 'Instalador de drivers offline',
-    icon: '/images/snappy_driver_installer.png',
-    buttons: [
-      { label: 'Baixar Snappy Driver Installer Origin', href: 'https://www.snappy-driver-installer.org/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'ghost_spectre',
-    title: 'Ghost Spectre',
-    description: 'Windows otimizado',
-    icon: '/images/ghost_spectre.png',
-    buttons: [
-      { label: 'Baixar Ghost Spectre', href: 'https://ghostspectre.com/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'atlas_os',
-    title: 'AtlasOS',
-    description: 'Windows otimizado para jogos',
-    icon: '/images/atlas_os.png',
-    buttons: [
-      { label: 'Baixar AtlasOS', href: 'https://atlasos.net/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'rufus',
-    title: 'Rufus',
-    description: 'Criador de pendrives bootáveis',
-    icon: '/images/rufus.png',
-    buttons: [
-      { label: 'Baixar Rufus', href: 'https://rufus.ie/pt/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'balenaetcher',
-    title: 'BalenaEtcher',
-    description: 'Gravador de imagens de disco',
-    icon: '/images/balenaetcher.png',
-    buttons: [
-      { label: 'Baixar BalenaEtcher', href: 'https://www.balena.io/etcher/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'ventoy',
-    title: 'Ventoy',
-    description: 'Criador de pendrives multiboot',
-    icon: '/images/ventoy.png',
-    buttons: [
-      { label: 'Baixar Ventoy', href: 'https://www.ventoy.net/en/download.html', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'mediacreationtool',
-    title: 'Media Creation Tool',
-    description: 'Ferramenta de criação de mídia do Windows',
-    icon: '/images/mediacreationtool.png',
-    buttons: [
-      { label: 'Baixar Media Creation Tool', href: 'https://www.microsoft.com/pt-br/software-download/windows10', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'windowsiso',
-    title: 'Windows ISO Downloader',
-    description: 'Baixar ISOs do Windows e Office',
-    icon: '/images/windowsiso.png',
-    buttons: [
-      { label: 'Baixar Windows ISO Downloader', href: 'https://www.heidoc.net/joomla/technology-science/microsoft/67-microsoft-windows-and-office-iso-download-tool', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'office',
-    title: 'Microsoft Office',
-    description: 'Pacote de produtividade',
-    icon: '/images/office.png',
-    buttons: [
-      { label: 'Acessar Microsoft Office', href: 'https://www.office.com/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'libreoffice',
-    title: 'LibreOffice',
-    description: 'Pacote de escritório gratuito',
-    icon: '/images/libreoffice.png',
-    buttons: [
-      { label: 'Baixar LibreOffice', href: 'https://pt.libreoffice.org/baixe-ja/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'onlyoffice',
-    title: 'ONLYOFFICE',
-    description: 'Pacote de escritório online e desktop',
-    icon: '/images/onlyoffice.png',
-    buttons: [
-      { label: 'Baixar ONLYOFFICE', href: 'https://www.onlyoffice.com/download-desktop.aspx', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'google_docs',
-    title: 'Google Docs',
-    description: 'Editor de texto online',
-    icon: '/images/google_docs.png',
-    buttons: [
-      { label: 'Acessar Google Docs', href: 'https://docs.google.com/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'google_sheets',
-    title: 'Google Sheets',
-    description: 'Planilha online',
-    icon: '/images/google_sheets.png',
-    buttons: [
-      { label: 'Acessar Google Sheets', href: 'https://sheets.google.com/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'google_slides',
-    title: 'Google Slides',
-    description: 'Apresentações online',
-    icon: '/images/google_slides.png',
-    buttons: [
-      { label: 'Acessar Google Slides', href: 'https://slides.google.com/', variant: 'primary' },
-    ],
-  },
-  {
-    id: 'ubook',
-    title: 'Ubook',
-    description: 'Audiobooks e Ebooks',
-    icon: '/images/ubook.png',
-    buttons: [
-      { label: 'Acessar Ubook', href: 'https://ubook.com/login', variant: 'primary' },
-      { label: 'Tutorial Ubook', href: 'https://files.fm/f/5t72afyz8q', variant: 'secondary' },
+      { label: 'PRIMEIRO ACESSO', href: 'https://drive.google.com/file/d/1i_J4-gC7v0H4k7L7e4P9g5g6h7i8j9k0/view', target: '_blank', variant: 'primary' },
     ],
   },
 ];
 
-export const deactivatedApps: AppData[] = [
+export const deactivatedApps: AppCardProps[] = [
   {
-    id: 'crunchyroll_deactivated',
-    title: 'Crunchyroll',
-    description: 'Permite 2 telas simultâneas',
-    icon: '/images/crunchyroll.png',
+    id: 'qnutri',
+    status: 'deactivated',
+    title: '+QNUTRI',
+    description: 'Nessa plataforma você aprende o que comer, quando comer e como evitar determinados alimentos.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/QNutri-1-r0h4wx4k6hbeh6f6j9c8mjp8vbfzi5609qjdys5dxs.png',
+    imageAlt: 'Ícone +QNUTRI',
     buttons: [
-      { label: 'Acessar Crunchyroll', href: 'https://www.crunchyroll.com/', variant: 'primary' },
+      { label: 'TUTORIAL', href: 'https://drive.google.com/file/d/1TYgbWJwvCPLenieQQm6rrqXQPo612w6g/view?usp=sharing', target: '_blank', variant: 'secondary' },
     ],
   },
   {
-    id: 'funimation_deactivated',
-    title: 'Funimation',
-    description: 'Permite 2 telas simultâneas',
-    icon: '/images/funimation.png',
+    id: 'curta-on',
+    status: 'deactivated',
+    title: 'CURTA ON',
+    description: 'Um canal independente, dedicado às artes, cultura e humanidades: música, cinema, dança, entre outros.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/CurtaOn-1-r0h4x7gs9npk0w05uvt4vz3bek10utb1z5pq8tq21c.png',
+    imageAlt: 'Ícone CURTA ON',
     buttons: [
-      { label: 'Acessar Funimation', href: 'https://www.funimation.com/', variant: 'primary' },
+      { label: 'TUTORIAL', href: 'https://drive.google.com/file/d/1CoZATXhfBH0vHXfDTkgGPwKCF-d-BtKC/view?usp=sharing', target: '_blank', variant: 'secondary' },
+    ],
+  },
+  {
+    id: 'docway',
+    status: 'deactivated',
+    title: 'DOCWAY',
+    description: 'Uma solução de saúde digital que oferece pronto atendimento por áudio e vídeo.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/logo-qqkql3w1vq8w0y1sazdb2c4z5de6y4ou1iyjffqrps.png',
+    imageAlt: 'Ícone DOCWAY',
+    buttons: [
+      { label: 'TUTORIAL', href: 'https://drive.google.com/file/d/154Ezx9cjh1LpGZG1CLtCqtUNUXp7HkY6/view?usp=sharing', target: '_blank', variant: 'secondary' },
+    ],
+  },
+  {
+    id: 'estuda-plus',
+    status: 'deactivated',
+    title: 'ESTUDA+',
+    description: 'O Estuda + traz uma série de ebooks elaborados por professores highly capacitados.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/Imagem11111-qpa27mksax8cpm7equby25mnkw282qrhylfshs13v4.png',
+    imageAlt: 'Ícone ESTUDA+',
+    buttons: [
+      { label: 'TUTORIAL', href: 'https://drive.google.com/file/d/1rcdJOf3vwWOanWj4kCuXi5zwCDRrkktX/view?usp=sharing', target: '_blank', variant: 'secondary' },
+    ],
+  },
+  {
+    id: 'exitlag',
+    status: 'deactivated',
+    title: 'EXITLAG',
+    description: 'Melhora a conectividade, reduz o lag, além de uma série de recursos para otimizar a experiência gamer.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/image-2-r7hzti30166nf78cxv8wnxqwkr9qlan4gto3pbarps.png',
+    imageAlt: 'Ícone EXITLAG',
+    buttons: [
+      { label: 'TUTORIAL', href: 'https://drive.google.com/file/d/1ejDDQERJSoshU-qhkK0QDSfM5dKA65O5/view?usp=sharing', target: '_blank', variant: 'secondary' },
+    ],
+  },
+  {
+    id: 'fluid',
+    status: 'deactivated',
+    title: 'FLUID',
+    description: 'Um serviço de assinatura que disponibiliza conteúdo digital para ajudar no equilíbrio físico, mental e emocional.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/fluid-qqmkvdru5avkexup4ynrko35xdr13n18ghlop3l9e8.png',
+    imageAlt: 'Ícone FLUID',
+    buttons: [
+      { label: 'TUTORIAL', href: 'https://drive.google.com/file/d/1uzsfdlD7QJY9fxcexgDTKn8WhtO4TDD_/view?usp=sharing', target: '_blank', variant: 'secondary' },
+    ],
+  },
+  {
+    id: 'hube-revistas',
+    status: 'deactivated',
+    title: 'HUBE REVISTAS',
+    description: 'Um app de banca virtual, que oferece uma grande variedade de revistas divididas em 13 categorias.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/LOGO-HUBE-REVISTAS-qqwwnnc198xdykgkfdv8o72ez8eqkrn2mgb0jilu4w.png',
+    imageAlt: 'Ícone HUBE REVISTAS',
+    buttons: [
+      { label: 'TUTORIAL', href: 'https://drive.google.com/file/d/1d_G1RlanCexW2H3Est5hELsm5SMhtqn9/view?usp=sharing', target: '_blank', variant: 'secondary' },
+    ],
+  },
+  {
+    id: 'hub-vantagens',
+    status: 'deactivated',
+    title: 'HUB VANTAGENS',
+    description: 'Sua nova plataforma de benefícios que reúne todas as vantagens que seus clientes já conhecem e amam.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/Imagem5-qr08i1lkmh0dsvk4dt1iuz1kz5as2uhtgqcb4jlwb4.png',
+    imageAlt: 'Ícone HUB VANTAGENS',
+    buttons: [
+      { label: 'TUTORIAL', href: 'https://drive.google.com/file/d/1KbdtOoGftmlA_aS4Flrij6xzDv3pIEaV/view?usp=sharing', target: '_blank', variant: 'secondary' },
+    ],
+  },
+  {
+    id: 'o-jornalista',
+    status: 'deactivated',
+    title: 'O JORNALISTA',
+    description: 'O aplicativo que conta com os principais jornais do país, notícias e podcast.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/icon-o-jornalista-qpt1ot7f4pvgxjswr2h43mgise8of8n0iy6ydfofyo.png',
+    imageAlt: 'Ícone O JORNALISTA',
+    buttons: [
+      { label: 'TUTORIAL', href: 'https://drive.google.com/file/d/1TuuKDTqVwIGAtz1WIuF7QEDjhx7TpW0-/view?usp=sharing', target: '_blank', variant: 'secondary' },
+    ],
+  },
+  {
+    id: 'leitura-360',
+    status: 'deactivated',
+    title: 'LEITURA 360',
+    description: 'O aplicativo ideal para acompanhar notícias e revistas.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/Imagem2-1-qpbfstm07h12sh3ygi3zlo2f1l2705v62hq0sh3qhc.png',
+    imageAlt: 'Ícone LEITURA 360',
+    buttons: [
+      { label: 'TUTORIAL', href: 'https://drive.google.com/file/d/1-f00sKqPrsvwUsHOR5opOHRVfJa37OzE/view?usp=sharing', target: '_blank', variant: 'secondary' },
+    ],
+  },
+  {
+    id: 'hotgo',
+    status: 'deactivated',
+    title: 'HOTGO',
+    description: 'O melhor conteúdo do universo adulto.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/Imagem4-qr08g4zcrkeg9cbsihdraycxm0ozgxxevapv3cfmxc.png',
+    imageAlt: 'Ícone HOTGO',
+    buttons: [
+      { label: 'TUTORIAL', href: 'https://drive.google.com/file/d/148jgsZfMyN0JqFhkW0tCZ4zFOYgp3oYo/view?usp=sharing', target: '_blank', variant: 'secondary' },
+    ],
+  },
+  {
+    id: 'kiddle-pass',
+    status: 'deactivated',
+    title: 'KIDDLE PASS',
+    description: 'Acesso a experiências educacionais ao vivo e em vídeo, para crianças, de maneira prática, simples e segura.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/Design-sem-nome-r5wmer218i0jxwgzwibwxph5luskxjr9k5mz3avkqc.png',
+    imageAlt: 'Ícone KIDDLE PASS',
+    buttons: [
+      { label: 'TUTORIAL', href: 'https://drive.google.com/file/d/1H15nVi7B7ZKnkBj-Y9hJx29RgEJP16dL/view?usp=sharing', target: '_blank', variant: 'secondary' },
+    ],
+  },
+  {
+    id: 'mais-leitura',
+    status: 'deactivated',
+    title: 'MAIS LEITURA',
+    description: 'Uma plataforma exclusiva de audiobooks com os melhores títulos disponíveis.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/icon-leitura-qpwimw3k1fenkm394dzt1jrftzrx3zpfmdp442bw7k.png',
+    imageAlt: 'Ícone MAIS LEITURA',
+    buttons: [
+      { label: 'TUTORIAL', href: 'https://drive.google.com/file/d/1CheoI84df_FTsV_NM30KSCwqThr073T_/view?usp=sharing', target: '_blank', variant: 'secondary' },
+    ],
+  },
+  {
+    id: 'pequenos-leitores',
+    status: 'deactivated',
+    title: 'PEQUENOS LEITORES',
+    description: 'O Pequenos Leitores é muito mais do que diversão, é o despertar de um novo leitor.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/Imagem2-qpa2ajupfzcto55487r1lt6g0b865o1v3w1nmmnai4.png',
+    imageAlt: 'Ícone PEQUENOS LEITORES',
+    buttons: [
+      { label: 'TUTORIAL', href: 'https://drive.google.com/file/d/1me3MaVg03XWkoD1ADzKf3SRC90ndhOuc/view', target: '_blank', variant: 'secondary' },
+    ],
+  },
+  {
+    id: 'playlist',
+    status: 'deactivated',
+    title: 'PLAYLIST',
+    description: 'Um app com mais de 100 playlists de diferentes gêneros, estilos musicais e a exclusiva rádio Ubook Fm.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/icon-playlist-qpuk0ao16qsad7co3c5yd5wkk3wjuls21p9yms9fbk.png',
+    imageAlt: 'Ícone PLAYLIST',
+    buttons: [
+      { label: 'TUTORIAL', href: 'https://drive.google.com/file/d/1XIZ6TAopB2n2vQTgw6iBwaTQip99BhNM/view?usp=sharing', target: '_blank', variant: 'secondary' },
+    ],
+  },
+  {
+    id: 'ritual-fit',
+    status: 'deactivated',
+    title: 'RITUAL FIT',
+    description: 'O aplicativo de treinamento pessoal na sua casa.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/ritualfit-qqmky6ckgkp8x7slto4uhgphhlzaz94iiben1pg4wg.png',
+    imageAlt: 'Ícone RITUAL FIT',
+    buttons: [
+      { label: 'TUTORIAL', href: 'https://drive.google.com/file/d/1BN3jQsArRFBBkxB7s2qB_O1b7m72BU4f/view?usp=share_link', target: '_blank', variant: 'secondary' },
+    ],
+  },
+  {
+    id: 'sky-plus',
+    status: 'deactivated',
+    title: 'SKY+',
+    description: 'O serviço de TV por assinatura e conteúdo sob demanda via internet. Conta com mais de 70 canais ao vivo e conteúdo extra.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/Imagem99-qr08s5d4pa8keyyll4pq7yo5dxln5l7ssn3sxbv5fo.png',
+    imageAlt: 'Ícone SKY+',
+    buttons: [
+      { label: 'TUTORIAL', href: 'https://drive.google.com/file/d/1bqANX9a4ZKgVgC6AT3ioE8BzxNPZsQlI/view', target: '_blank', variant: 'secondary' },
+    ],
+  },
+  {
+    id: 'sky-plus-light',
+    status: 'deactivated',
+    title: 'SKY+ LIGHT',
+    description: 'Acesse as melhores notícias, esportes, realities, gastronomia, conteúdos religiosos e muito mais.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/Imagem6-qr08k11b1vq6b8ocsnx64h0m4fiobudf2jx7lknz68.png',
+    imageAlt: 'Ícone SKY+ LIGHT',
+    buttons: [
+      { label: 'TUTORIAL', href: 'https://drive.google.com/file/d/1vO7zPwAgb641A09tYk-d3jPJOImpBzIG/view?usp=sharing', target: '_blank', variant: 'secondary' },
+    ],
+  },
+  {
+    id: 'sky-plus-light-paramount',
+    status: 'deactivated',
+    title: 'SKY+ LIGHT e Paramount',
+    description: 'Acesse os melhores conteúdos do app SKY+ LIGHT junto com o entretenimento do app Paramount+',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/DTK-Sky-Light-c-Paramount-qr0ou91pe67z495lo28v6jhrfi3ow5mvo32ui3gukw.png',
+    imageAlt: 'Ícone SKY+ LIGHT e Paramount',
+    buttons: [
+      { label: 'TUTORIAL', href: 'https://drive.google.com/file/d/1jDeAZBUJfR0FZleJIaKDjqF3qeTYv8Le/view?usp=sharing', target: '_blank', variant: 'secondary' },
+    ],
+  },
+  {
+    id: 'social-comics',
+    status: 'deactivated',
+    title: 'SOCIAL COMICS',
+    description: 'Aplicativo de leitura de quadrinhos digitais via streaming. Leia suas HQs e encontre seus artistas e editoras preferidos.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/SocialComics-qqmkkb89njpzo9xls6dy7gnq20befz31lozt7s06og.png',
+    imageAlt: 'Ícone SOCIAL COMICS',
+    buttons: [
+      { label: 'TUTORIAL', href: 'https://drive.google.com/file/d/1z9blQByeLFz8Ti9XfRjotiqNzC_8_4UP/view?usp=sharing', target: '_blank', variant: 'secondary' },
+    ],
+  },
+  {
+    id: 'ubook-go',
+    status: 'deactivated',
+    title: 'UBOOK GO',
+    description: 'Uma plataforma de audiobooks exclusiva para empresas parceiras oferecerem aos seus clientes um livro novo todo mês.',
+    imageSrc: 'https://comologar.com.br/wp-content/uploads/elementor/thumbs/Image_20221014_142944_838-removebg-preview-qr5dniog6wasshbotjapx2nsnm2rhijqzfmcnuvpce.png',
+    imageAlt: 'Ícone UBOOK GO',
+    buttons: [
+      { label: 'TUTORIAL', href: 'https://drive.google.com/file/d/1ID8Qya97eQEGMA6fCW3_B2ujgR11Kai7/view?usp=sharing', target: '_blank', variant: 'secondary' },
     ],
   },
 ];

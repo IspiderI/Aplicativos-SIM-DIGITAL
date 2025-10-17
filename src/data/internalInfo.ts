@@ -90,7 +90,7 @@ export const internalInfo: InternalInfoSection[] = [
         heading: 'Portais Administrativos (Avisar antes!)',
         credentials: [
           { label: 'WatchTV', value: 'provedor.watch.tv.br\nLogin: lsantos@valedoitajai.sim.digital\nSenha: Sim@2025' },
-          { label: 'OLÉ/SIM TV', value: 'extranet.oletelecom.com.br/login.php\nLogin: joaosilverio\nSenha: 12345' },
+          { label: 'OLÉ/SIM TV', value: 'extranet.oletelecom.com.br/login.php\nLogin: joaosilverio\nSenha: Simdigital@2025' },
           { label: 'PlayHub (Emergência)', value: 'playhub.com.br/app/login\nLogin: lsantos@valedoitajai.sim.digital\nSenha: Simdigital@2025' },
         ],
       },
