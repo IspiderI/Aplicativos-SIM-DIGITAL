@@ -19,7 +19,7 @@ export const activeApps: AppCardProps[] = [
     id: 'ole-tv',
     status: 'active',
     title: 'OLÉ TV / SIM TV',
-    description: 'Receba o link de ativação no seu e-mail, crie sua senha (com maiúscula, número e caractere especial) e acesse com seu e-mail. Permite 4 telas simultâneas.',
+    description: 'Receba o link de ativação no seu e-mail, crie sua senha (com maiúscula, número e caractere especial) e acesse com seu e-mail. Permite 1 tela apenas.',
     imageSrc: 'https://sismil.com.br/wp-content/uploads/2024/02/sim-tv-1.png',
     imageAlt: 'Ícone OLÉ TV',
     buttons: [
